@@ -7,10 +7,11 @@
 - 初始化时可选是否创建数据库、schema（会存在已提前创建的情况或由于权限问题不能自动创建的问题）
 - 引入Apache HttpClient 4.x，新增Y9RemoteClientUtil用来替换原来的RemoteCallUtil，并将RemoteCallUtil标记成过时代码。
 - 新增系统开发商账号管理，该账号可管理多个系统、以及相关系统的授权。
-- 日志管理系统添加日志保存接口，同时调整访问操作用时记录的单位为毫秒
+- 日志管理系统添加日志保存接口
 
 ### Changed
 
+- ⚠️ **访问和操作日志的 `elapsedTime` 从纳秒改为毫秒。**
 - 移除常量中的某些固定 id
 - 重新整理租户相关接口
 - 将 rest 接口移入 risenet-y9boot-support-platform-web 中
@@ -22,8 +23,8 @@
 
 ### Fixed
 
+- ⚠️ **JPA 及 JpaVendor 相关配置属性的优先级对齐 Spring Boot，并移除无用及重复配置。**
 - 仅在 idType 为身份证时校验 idNum
-- jpa 及 jpaVendor 相关配置属性的优先级对齐 Spring Boot，移除无用及重复项jpa配置。
 - 单点登录示例工程切换oidc认证.以及更新单点登录的前端示例工程
 
 ## v9.6.10 2026-06-25
@@ -42,19 +43,21 @@
 
 ### Changed
 
+- ⚠️ **Redis 缓存值从 JDK 序列化改为 Jackson JSON。切换时清理受影响的旧缓存。**
+- ⚠️ **组织架构和单点登录响应移除密码字段。读取该字段的客户端需要调整响应模型和处理逻辑。**
 - 组织架构、权限、资源、应用分类等接口调整到更合理的包结构，并优化接口命名
-- 组织架构接口和单点登录返回信息不再包含密码字段
 - 权限相关展示数据优化，补充对“隐藏”操作权限的说明
 - 组织架构树搜索优化，批量获取接口的 id 列表增加默认值和去重处理
 - 微服务间 API 调用改为注入接口而不是具体实现
 - 审计日志能力提取至 risenet-y9boot-support-audit
-- redis 的值使用 Jackson 替代 JDK 序列化、反序列化
 - 使用 lombok 将强依赖字段注入改为构造注入，并生成 SLF4J Logger 字段
 - 提取公共 lombok.config 配置到根目录，移除子模块中重复配置文件
 - 从 risenet-y9boot-common-util 拆分 risenet-y9boot-common-poi
 
 ### Fixed
 
+- ⚠️ **Docker 镜像标签从 `v9.6.x` 改为 `9.6.x`。使用旧标签格式的部署和发布脚本需要更新。**
+- ⚠️ **数据源配置键 `maxWaithThreadCount` 改为 `maxWaitThreadCount`。使用旧键的部署需要更新配置。**
 - 数据目录新增和修改后未触发权限缓存重新计算的问题
 - 岗位禁用状态修改、人员岗位列表排序时，登录账号 positionIds 没有同步更新的问题
 - 分类 id 为空时的处理问题
@@ -62,7 +65,7 @@
 - Elasticsearch 操作偶尔出现 Connection reset by peer 的问题
 - feign client 一个方法中不能同时使用多个 @SpringQueryMap 的问题
 - Jackson 反序列化不能忽略类中不存在字段的问题
-- 时间字段序列化时区不正确的问题
+- 访问日志 `logTime` 字段序列化时区不正确的问题
 - 根据条件筛选资源、null 值查询和参数判空相关问题
 - 新增应用角色没有系统 id 的问题
 - 运维三员租户 id 报错的问题
@@ -71,9 +74,7 @@
 - 异步任务在线程池复用线程时没有传递 ThreadLocal 值的问题
 - 新建人员或三员不能同步到账号表的问题
 - 有 @RiseLog 注解且开关打开时才记录日志，避免其他情况误记录
-- docker 镜像 tag 从 v9.6.x 调整为 9.6.x
 - Element Plus 组件 size 从 mini 调整为 small
-- 修正 maxWaithThreadCount 拼写为 maxWaitThreadCount
 
 ### Dependency Upgrades
 
@@ -83,9 +84,9 @@
 
 ### Added
 
+- ⚠️ **自研审计日志替换 JaVers。**
 - 引入risenet-y9boot-starter-repeatsubmit
 - 添加日志的控制台输出
-- 增加审计日志，自己实现的审计日志替换 javers
 - 添加 DateFormatter 处理 Date 类型的时间为 yyyy-MM-dd HH:mm:ss
 - 新增risenet-y9boot-common-sso，提取sso公共代码到该工程。
 - 新增角色关联数据目录授权
@@ -97,10 +98,14 @@
 
 ### Changed
 
-- 修改应用的上下文
-  对于未前后端分离的工程，应用上下文统一小写，举例：risenet-y9boot-webapp-filemanager 对应上下文 /filemanager
+- ⚠️ **修改应用的上下文。对于未前后端分离的工程，应用上下文统一小写，举例：risenet-y9boot-webapp-filemanager 对应上下文
+  /filemanager
   对于已经前后端分离的后端工程名做了修改，应用上下文统一小写，举例：risenet-y9boot-webapp-addressbook ->
-  risenet-y9boot-server-addressbook，对应的上下文 /server-addressbook
+  risenet-y9boot-server-addressbook，对应的上下文 /server-addressbook。**
+- ⚠️ **AES 工具类改用随机 IV，新密文以 IV 开头。使用旧格式的历史密文需要迁移或保留兼容读取方式。**
+- ⚠️ **SSO 登录加密 RSA 使用 OAEP/SHA-256。自定义登录页需要与服务端同步升级。**
+- ⚠️ **`risenet-y9boot-starter-multi-tenant` 移除对 `risenet-y9boot-starter-jpa-tenant` 的依赖，同时不强依赖
+  risenet-y9boot-starter-liquibase。仍需这些能力的项目需确认相应依赖已经引入。**
 - 移除risenet-y9boot-common-util的webService接口调用
 - 修改默认的岗位名模板："#jobName.equals ('无') ? #personNames : #personNames+ '（' + #jobName + '）'"
 - 移除 ftpStoreService 的 @Primary 注解，所有文件存储服务同级，通过开关控制只有一个存储服务注入
@@ -115,14 +120,10 @@
 - 调整Specification多条件查询的实现
 - 多条件查询使用 Query 对象封装
 - 调整代码，Controller 层不直接使用 Entity
-- AES 工具类使用随机 IV，如果有旧的加密数据需考虑迁移
-- RSA 使用 OAEP/SHA-256，替代AES加密
 - 移除risenet-y9boot-starter-kafka，调整配置文件
 - 移除增强实现类，通过不同的方法名区分
 - 移除非必要 maven 属性和插件，调整flatten-maven-plugin 配置
 - 完善 starter-listener-kafka、starter-publish-kafka 使用的示例工程
-- 移除 risenet-y9boot-starter-multi-tenant 对 risenet-y9boot-starter-jpa-tenant 的依赖，同时不强依赖
-  risenet-y9boot-starter-liquibase，项目可按需引入
 - 日志相关接口调整，移除一些冗余、无用接口
 - starter-jpa 公用的一些代码提取到 3rd-jpa 模块中
 - 工具类重命名
@@ -184,7 +185,8 @@
 
 ### Added
 
-- sso 增加 password 认证方式，资源服务器使用 oidc 协议
+- ⚠️ **部分资源服务器接入配置改用 OIDC。**
+- sso 增加 password 认证方式
 - 单点登录的登录日志保存增加对 kafka 的支持
 - 整理单点登录页面，登录页面介绍和图标可以动态配置
 - 数据目录管理以及添加获取数据目录详情的接口
@@ -197,13 +199,14 @@
 
 ### Changed
 
+- ⚠️ **AES 从 `ECB/PKCS5Padding` 改为 `CTR/NoPadding`
+  ，避免字节填充导致加密前后数据不一致。历史密文需要迁移或保留兼容读取方式。**
 - 登录页手动选择租户，不使用输入用户名弹出候选的方式
 - 添加防抖函数
 - 处理运维显示应用系统角色的时候未获取系统角色的问题
 - ConstraintValidator 的实现移至 risenet-y9boot-common-util 中，方便其他模块调用
 - 角色成员列表分页
 - 组织节点列表禁用的高亮
-- 对称加密 AES 使用无填充模式，避免字节填充导致加密前后数据不一致
 - 移除禁用节点在某些组织架构树中的展示
 - 移除不需要调用的接口
 - 修改以支持有条件开启 JaVers
@@ -250,7 +253,9 @@
 ### Added
 
 - 9LoginUserHolder添加OrgUnit类型，OrgUnitApi添加根据orgUnitId获取岗位或人员接口
-- 开源工程添加打包至maven中央仓库的项目信息，同时增加y9-digitalbase-parent统一代码版本（发布中央库的时候先把web工程注释，目前最后一个工程skipPublishing=true，会导致所以发布操作停止）
+-
+开源工程添加打包至maven中央仓库的项目信息，同时增加y9-digitalbase-parent统一代码版本（发布中央库的时候先把web工程注释，目前最后一个工程skipPublishing=
+true，会导致所以发布操作停止）
 - 引入 flatten-maven-plugin 展平 pom.xml（占位符的替换、简化pom、计算依赖的版本等）
 - 增加缓存示例工程
 - 增加data-jpa示例工程
@@ -260,13 +265,13 @@
 
 ### Changed
 
+- ⚠️ **多环境配置从 Maven Profile 改为 Spring Profile。启动和部署脚本可通过 Spring 的运行时配置选择环境。**
+- ⚠️ **内网 IP 配置键 `server.intranet.ip` 改为 `y9.internalIp`。使用旧键的部署需要更新配置。**
 - 规范maven profile id，打包release的时候添加excludeArtifacts属性，排除webapp工程
 - 统一 Java 版本；移除重复引入的配置
 - 数字底座前端加入统一码对接，同时插件版本升级
 - 对于没有静态资源的工程，移除注册 DefaultServlet
 - 移除重复定义的 RequestContextFilter
-- 使用 spring profile 代替 maven profile 多环境配置
-- 属性文件的属性调整：server.intranet.ip -> y9.internalIp
 - 支持传统的外部 servlet 容器部署 && 内嵌 tomcat 的可执行 war
 - 完善租户角色，修改应用角色及应用资源的展示层级
 - 角色表字段调整
@@ -297,17 +302,17 @@
 
 ### Added
 
+- ⚠️ **完善资源的禁用，查询有权限的资源时，禁用的资源不返回。**
 - 添加对 mariadb 数据库的支持
 - 完善 liquibase 对人大金仓数据库的支持
-- 完善资源的禁用，查询有权限的资源时，禁用的资源不返回
 - 登录候选人排序
 - 初始化的默认租户名和租户库名修改为可配置
 - 定时扫表实现多租户的事件通知
 
 ### Changed
 
+- ⚠️ **日志 Elasticsearch 客户端从 `RestHighLevelClient` 改为 `ElasticsearchClient`。**
 - 雪花算法加入默认构造方法，使用 hutool 工具类生成数据中心及机器号
-- 日志代码重构，RestHighLevelClient 换成 ElasticsearchClient
 
 ### Fixed
 
@@ -315,6 +320,11 @@
 
 ## v9.6.5 2024-05-10
 
+- ⚠️ **文件存储默认从 FTP 切到本地目录，并按日期划分存储目录。已有 FTP 文件的部署需要保留 FTP
+  配置或迁移文件，自定义路径规则也需要核对。**
+- ⚠️ **日志管理拆分为 Elasticsearch 和关系型数据库两种实现，默认使用关系型数据库。**
+- ⚠️ **数字底座的 ShedLock provider 从 Redis 切换到 JdbcTemplate。升级时需确认数据库已创建 `shedlock` 表。**
+- ⚠️ **部门属性类型从枚举改为字典表。**
 - 优化数字底座接口，完善组织节点的禁用
 - 添加租户应用租用事件
 - 添加系统配置表，实现多租户系统的个性设置
@@ -323,28 +333,24 @@
 - 添加系统配置表，实现多租户系统的个性设置
 - @RefreshScope 结合 nacos 以支持应用配置的在线动态修改
 - 树查询时用 HashSet 替代 ArrayList，这对于在数据量较大时判断对象是否存在集合中有显著提升
-- 整理文件存储服务的配置类型，新增文件上传至本地文件目录，默认使用本地文件存储而非 ftp 存储，此外文件存储目录按日期分割
-- 日志管理拆分成elasticsearch和关系型数据库两种支持方式，默认为关系型数据库。
-- 部门属性类型使用字典表代替枚举以实现动态的增删
 - 单点登录（sso）拆分两个版本，引入纯净版仅使用关系型数据库。
-- 数字底座分布式锁（ShedLock provider） 由 redis 切换到 JdbcTemplate
 - 日志保存插件更新，新增属性y9.feature.log.logSaveTarget (用来切换日志保存方式)：kafka或者api，默认为kafka。
 - 单点登录插件保存用户在线和访问日志日志的方法增加切换方式)：kafka或者api，默认为kafka。
 
 ## v9.6.4 2024-03-13
 
+- ⚠️ **Feign 支持注册中心和直连两种方式，本地默认采用 IP 和端口直连。依赖本地注册中心发现的环境需要核对连接配置。**
 - 更新了 README
 - 移除了一些不再使用的属性文件配置
 - 每晚定时重新计算角色/权限，以补偿之前可能的异常导致的不完整
 - 添加 git-commit-id-maven-plugin 插件生成当前打包对应的 git 仓库代码版本信息
 - 调整目录结构，拆分大 common-model 到各个子模块中
-- feign client 调整以兼容注册中心和直连方式，本地默认使用IP端口直连
 
 ## v9.6.3 2024-02-19
 
+- ⚠️ **三员账号密码过期后，必须先修改密码才能进入管理后台。**
 - 添加 nacos 服务注册与发现的支持
 - 添加 liquibase 的支持，做数据结构版本的控制
 - 添加 risenet-y9boot-starter-multi-tenant 模块，支持租户租用系统后做租户表结构和数据的初始化
 - 添加 jib-maven-plugin，用于打包 docker 镜像
-- 三员密码过期后强制修改密码后才能登录管理后台
 - 修复大量的问题
