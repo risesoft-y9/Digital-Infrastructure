@@ -32,7 +32,7 @@ import net.risesoft.y9public.service.Y9logMappingService;
  *
  */
 @RestController
-@RequestMapping(value = "/admin/mapping")
+@RequestMapping(value = "/api/mapping")
 @RequiredArgsConstructor
 public class FieldMappingController {
 

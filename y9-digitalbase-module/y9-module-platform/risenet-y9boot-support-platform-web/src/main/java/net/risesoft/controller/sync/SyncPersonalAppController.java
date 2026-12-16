@@ -41,7 +41,7 @@ import net.risesoft.y9public.service.user.Y9UserService;
  * @date 2022/2/10
  */
 @RestController
-@RequestMapping("/sync")
+@RequestMapping("/open/sync")
 @RequiredArgsConstructor
 @Slf4j
 @Validated

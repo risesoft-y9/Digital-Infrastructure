@@ -32,7 +32,7 @@ import net.risesoft.y9.Y9TenantHolder;
  * @date 2022/2/14
  */
 @RestController
-@RequestMapping(value = "/sync", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/open/sync", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @Slf4j
 public class SyncPasswordController {

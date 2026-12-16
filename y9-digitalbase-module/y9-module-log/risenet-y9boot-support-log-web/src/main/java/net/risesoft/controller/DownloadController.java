@@ -30,7 +30,7 @@ import cn.idev.excel.FastExcel;
  * 下载管理
  */
 @Controller
-@RequestMapping(value = "/admin/download")
+@RequestMapping(value = "/api/download")
 @Slf4j
 @RequiredArgsConstructor
 public class DownloadController {

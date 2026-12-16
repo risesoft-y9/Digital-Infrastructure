@@ -26,7 +26,7 @@ export const searchLogInfoList4Users = async (params, page, size) => {
         }
     }
     return await logRequest({
-        url: '/admin/accessLog/searchUsers',
+        url: '/api/accessLog/searchUsers',
         method: 'POST',
         cType: false,
         data: formData
@@ -51,7 +51,7 @@ export const searchLogInfoList4SystemManagers = async (params, page, size) => {
         }
     }
     return await logRequest({
-        url: '/admin/accessLog/searchSystemManagers',
+        url: '/api/accessLog/searchSystemManagers',
         method: 'POST',
         cType: false,
         data: formData
@@ -76,7 +76,7 @@ export const searchLogInfoList4SecurityManagers = async (params, page, size) => 
         }
     }
     return await logRequest({
-        url: '/admin/accessLog/searchSecurityManagers',
+        url: '/api/accessLog/searchSecurityManagers',
         method: 'POST',
         cType: false,
         data: formData
@@ -101,7 +101,7 @@ export const searchLogInfoList4AuditManagers = async (params, page, size) => {
         }
     }
     return await logRequest({
-        url: '/admin/accessLog/searchAuditManagers',
+        url: '/api/accessLog/searchAuditManagers',
         method: 'POST',
         cType: false,
         data: formData

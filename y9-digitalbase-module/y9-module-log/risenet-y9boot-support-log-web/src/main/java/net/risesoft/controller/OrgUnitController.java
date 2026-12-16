@@ -30,7 +30,7 @@ import net.risesoft.y9.Y9TenantHolder;
  *
  */
 @RestController
-@RequestMapping(value = "/admin/orgUnit")
+@RequestMapping(value = "/api/orgUnit")
 @RequiredArgsConstructor
 public class OrgUnitController {
 

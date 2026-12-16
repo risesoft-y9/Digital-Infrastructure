@@ -26,7 +26,7 @@ import net.risesoft.y9public.service.Y9logFlowableAccessLogService;
  * @author qinman
  */
 @RestController
-@RequestMapping(value = "/admin/flowable/accessLog")
+@RequestMapping(value = "/api/flowable/accessLog")
 @Slf4j
 @RequiredArgsConstructor
 public class FlowableAccessLogController {

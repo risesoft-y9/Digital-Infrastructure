@@ -36,7 +36,7 @@ import net.risesoft.y9public.service.Y9logAccessLogService;
  *
  */
 @RestController
-@RequestMapping(value = "/admin/accessLog")
+@RequestMapping(value = "/api/accessLog")
 @Slf4j
 @RequiredArgsConstructor
 public class AccessLogController {

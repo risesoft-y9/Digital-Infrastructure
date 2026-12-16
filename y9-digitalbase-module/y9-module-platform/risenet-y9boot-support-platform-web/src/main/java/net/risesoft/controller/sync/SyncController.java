@@ -46,7 +46,7 @@ import net.risesoft.y9public.service.resource.Y9OperationService;
  * @date 2022/2/14
  */
 @RestController
-@RequestMapping(value = "/sync", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/open/sync", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
 @Slf4j
 public class SyncController {

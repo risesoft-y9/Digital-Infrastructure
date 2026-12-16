@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import net.risesoft.y9public.service.Y9CommonAppForPersonService;
 
 @RestController
-@RequestMapping(value = "/sync")
+@RequestMapping(value = "/open/sync")
 @RequiredArgsConstructor
 public class SyncController {
 

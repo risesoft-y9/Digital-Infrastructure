@@ -26,7 +26,7 @@ import net.risesoft.y9.Y9TenantHolder;
  * @date 2022/3/30
  */
 @RestController
-@RequestMapping("/sync")
+@RequestMapping("/open/sync")
 @Slf4j
 @RequiredArgsConstructor
 public class SyncIdentityResourceController {

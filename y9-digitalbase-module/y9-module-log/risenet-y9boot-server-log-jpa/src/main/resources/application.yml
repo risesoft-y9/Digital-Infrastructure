@@ -168,7 +168,7 @@ y9:
                 allowBasicAuthentication: true
                 allowFormEncodedBodyParameter: true
                 allowUriQueryParameter: true
-                protectedUrlPatterns: /admin/*
+                protectedUrlPatterns: /api/*
                 opaque:
                     client-id: clientid_oidc
                     client-secret: secret_oidc

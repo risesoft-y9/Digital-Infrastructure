@@ -25,7 +25,7 @@ import net.risesoft.y9public.service.Y9logIpDeptMappingService;
  *
  */
 @RestController
-@RequestMapping(value = "/admin/ipDeptMapping")
+@RequestMapping(value = "/api/ipDeptMapping")
 @RequiredArgsConstructor
 public class IpDeptMappingController {
 

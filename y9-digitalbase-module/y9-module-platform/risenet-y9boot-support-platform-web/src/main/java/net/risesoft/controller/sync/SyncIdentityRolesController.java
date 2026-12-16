@@ -29,7 +29,7 @@ import net.risesoft.y9public.service.tenant.Y9TenantService;
  * @date 2022/2/14
  */
 @RestController
-@RequestMapping("/sync")
+@RequestMapping("/open/sync")
 @Slf4j
 @RequiredArgsConstructor
 public class SyncIdentityRolesController {

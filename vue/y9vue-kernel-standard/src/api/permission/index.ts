@@ -49,7 +49,7 @@ export const getPositionRolePermissionList = async (positionId) => {
  */
 export const identityRoles = async (tenantId, orgUnitId) => {
     return await request({
-        url: `/sync/identityRoles/${tenantId}/${orgUnitId}`,
+        url: `/open/sync/identityRoles/${tenantId}/${orgUnitId}`,
         method: 'get',
         cType: false,
         params: {}
@@ -61,7 +61,7 @@ export const identityRoles = async (tenantId, orgUnitId) => {
  */
 export const identityResources = async (tenantId, orgUnitId) => {
     return await request({
-        url: `/sync/identityResources/${tenantId}/${orgUnitId}`,
+        url: `/open/sync/identityResources/${tenantId}/${orgUnitId}`,
         method: 'get',
         cType: false,
         params: {}

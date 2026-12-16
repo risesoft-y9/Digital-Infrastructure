@@ -27,7 +27,7 @@ import net.risesoft.y9public.service.Y9logUserLoginInfoService;
  *
  */
 @RestController
-@RequestMapping(value = "/admin/userLoginInfo")
+@RequestMapping(value = "/api/userLoginInfo")
 @RequiredArgsConstructor
 public class UserLoginInfoController {
 

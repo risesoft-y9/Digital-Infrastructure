@@ -43,7 +43,7 @@ import net.risesoft.y9public.service.Y9logUserLoginInfoService;
  * @author shidaobang
  */
 @RestController
-@RequestMapping("/admin/terminal")
+@RequestMapping("/api/terminal")
 @Slf4j
 @RequiredArgsConstructor
 public class TerminalController {

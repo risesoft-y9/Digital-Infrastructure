@@ -29,7 +29,7 @@ import net.risesoft.y9.Y9TenantHolder;
  * @date 2022/2/14
  */
 @RestController
-@RequestMapping("/syncPhoto")
+@RequestMapping("/open/sync/photo")
 @Slf4j
 public class SyncPhotoController {
 
