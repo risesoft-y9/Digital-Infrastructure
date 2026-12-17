@@ -445,11 +445,11 @@ public class Y9PersonServiceImpl implements Y9PersonService {
     @Override
     @Transactional
     public Person saveAvator(String id, String avatorUrl) {
-        final Y9Person y9Person = y9PersonManager.getById(id);
-        Y9Person updatedPerson = PlatformModelConvertUtil.convert(y9Person, Y9Person.class);
+        final Y9Person currentPerson = y9PersonManager.getById(id);
+        Y9Person originalPerson = PlatformModelConvertUtil.convert(currentPerson, Y9Person.class);
 
-        updatedPerson.changeAvatar(avatorUrl);
-        Y9Person savedPerson = y9PersonManager.update(y9Person, updatedPerson);
+        currentPerson.changeAvatar(avatorUrl);
+        Y9Person savedPerson = y9PersonManager.update(currentPerson, originalPerson);
         return PlatformModelConvertUtil.y9PersonToPerson(savedPerson);
     }
 
